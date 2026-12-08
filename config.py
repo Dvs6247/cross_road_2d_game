@@ -1,0 +1,49 @@
+"""Shared configuration for the 2D Crossy Road game."""
+
+# Display and world grid
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 600
+GRID_SIZE = 40
+GRID_COLUMNS = SCREEN_WIDTH // GRID_SIZE
+GRID_ROWS = SCREEN_HEIGHT // GRID_SIZE
+
+# Board layout
+SAFE_ZONE_ROWS = 2
+ROAD_LANE_COUNT = GRID_ROWS - (SAFE_ZONE_ROWS * 2)
+PLAYER_START_CELL = (GRID_COLUMNS // 2, GRID_ROWS - 1)
+
+# Frame timing
+FIXED_TIMESTEP = 1 / 60
+MAX_FRAME_TIME = 0.25
+RENDER_FPS = 60
+
+# Colors are RGB tuples.
+COLOR_GRASS = (70, 170, 80)
+COLOR_ROAD = (65, 65, 70)
+COLOR_ROAD_MARKING = (235, 220, 120)
+COLOR_PLAYER = (245, 220, 70)
+COLOR_VEHICLES = (
+    (210, 65, 55),
+    (55, 125, 210),
+    (235, 145, 45),
+    (145, 75, 180),
+)
+COLOR_TEXT = (255, 255, 255)
+
+# Player dimensions and movement (pixels and pixels per second).
+PLAYER_SIZE = 28
+PLAYER_SPEED = 240.0
+
+# Traffic dimensions, speed, and spawn pacing.
+VEHICLE_WIDTH = 60
+VEHICLE_HEIGHT = 28
+VEHICLE_MIN_SPEED = 100.0
+VEHICLE_MAX_SPEED = 240.0
+VEHICLE_SPAWN_INTERVAL_MIN = 0.8
+VEHICLE_SPAWN_INTERVAL_MAX = 1.6
+VEHICLE_MIN_GAP = GRID_SIZE
+MAX_VEHICLES_PER_LANE = 3
+
+# Score and collision margins.
+SCORE_PER_ROW = 1
+COLLISION_MARGIN = 2
