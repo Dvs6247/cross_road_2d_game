@@ -1,11 +1,5 @@
 import pygame
-
-
-SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 600
-FIXED_TIMESTEP = 1 / 60
-MAX_FRAME_TIME = 0.25
-RENDER_FPS = 60
+import config
 
 
 def update(dt):
@@ -13,12 +7,12 @@ def update(dt):
 
 
 def draw(screen):
-    screen.fill((70, 170, 80))
+    screen.fill(config.COLOR_GRASS)
 
 
 def main():
     pygame.init()
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    screen = pygame.display.set_mode((config.SCREEN_WIDTH, config.SCREEN_HEIGHT))
     pygame.display.set_caption("Crossy Road 2D")
     clock = pygame.time.Clock()
     accumulator = 0.0
@@ -26,16 +20,19 @@ def main():
 
     try:
         while running:
-            frame_time = min(clock.tick(RENDER_FPS) / 1000, MAX_FRAME_TIME)
+            frame_time = min(
+                clock.tick(config.RENDER_FPS) / 1000,
+                config.MAX_FRAME_TIME,
+            )
             accumulator += frame_time
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
 
-            while accumulator >= FIXED_TIMESTEP:
-                update(FIXED_TIMESTEP)
-                accumulator -= FIXED_TIMESTEP
+            while accumulator >= config.FIXED_TIMESTEP:
+                update(config.FIXED_TIMESTEP)
+                accumulator -= config.FIXED_TIMESTEP
 
             draw(screen)
             pygame.display.flip()
