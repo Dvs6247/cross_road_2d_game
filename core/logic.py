@@ -4,7 +4,7 @@ import math
 from typing import Iterable, Optional, Tuple
 
 import config
-from entities import Lane, Player, Vehicle
+from .entities import Lane, Player, Vehicle
 
 
 Movement = Tuple[float, float]
