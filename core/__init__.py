@@ -1,3 +1,3 @@
-from .logic import Game
+from logic import Game
 
 __all__ = ["Game"]
