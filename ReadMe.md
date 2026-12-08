@@ -1,1 +1,1 @@
-This is the 2D Crossy Road Game, with an infinite loop, 
+This is the 2D Crossy Road Game, with an infinite loop of vehicles within the same area.
