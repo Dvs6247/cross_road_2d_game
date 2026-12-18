@@ -1,6 +1,6 @@
 import pygame
 import config
-from core.entities import Lane, Vehicle
+from core.entities import Coin, Lane, Vehicle
 from core.logic import Game
 from view.assets import get_font
 from view.renderer import draw
@@ -34,6 +34,12 @@ def create_game() -> Game:
                     ],
                 )
             )
+
+        coin_x = 200 + lane_index * 80
+        if coin_x + config.COIN_SIZE > config.SCREEN_WIDTH:
+            coin_x -= config.SCREEN_WIDTH
+        coin_y = lane_y + (config.GRID_SIZE - config.COIN_SIZE) // 2
+        lane.obstacles.append(Coin(x=coin_x, y=coin_y))
         lanes.append(lane)
     return Game(lanes=lanes)
 

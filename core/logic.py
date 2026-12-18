@@ -4,7 +4,7 @@ import math
 from typing import Iterable, Optional, Tuple
 
 import config
-from .entities import Lane, Player, Vehicle
+from .entities import Coin, Lane, Player, Vehicle
 
 
 Movement = Tuple[float, float]
@@ -42,6 +42,8 @@ def check_collision(player: Player, lanes: Iterable[Lane]) -> bool:
 
     for lane in lanes:
         for obstacle in lane.obstacles:
+            if isinstance(obstacle, Coin):
+                continue
             obstacle_left = obstacle.x + margin
             obstacle_top = obstacle.y + margin
             obstacle_right = obstacle.x + obstacle.width - margin
