@@ -70,6 +70,7 @@ class Game:
         self.game_over_reason: Optional[str] = None
         self._starting_row = self._player_row()
         self._furthest_row = self._starting_row
+        self._collision_active = False
 
     def update(self, dt: float, movement: Movement = (0.0, 0.0)) -> None:
         """Advance vehicles, player movement, score, and collision state."""
@@ -94,8 +95,15 @@ class Game:
         )
 
         if check_collision(self.player, self.lanes):
-            self.game_over = True
-            self.game_over_reason = "collision"
+            if not self._collision_active:
+                self.player.health = max(0, self.player.health - 1)
+                self._collision_active = True
+
+                if self.player.health <= 0:
+                    self.game_over = True
+                    self.game_over_reason = "collision"
+        else:
+            self._collision_active = False
 
     def _player_row(self) -> int:
         player_center_y = self.player.y + self.player.height / 2
