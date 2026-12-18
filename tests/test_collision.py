@@ -2,6 +2,7 @@ import config
 
 from core.entities import Coin, Lane, Player, Vehicle
 from core.logic import Game, check_collision, collect_coins
+from main import create_game, update
 
 
 def create_collision_game():
@@ -77,3 +78,10 @@ def test_game_collects_coin_only_once():
     game.update(0)
     assert game.player.score == 5
 
+
+def test_main_update_handles_coins_in_lane_obstacles():
+    game = create_game()
+
+    update(0, game, (0.0, 0.0))
+
+    assert any(isinstance(obstacle, Coin) for lane in game.lanes for obstacle in lane.obstacles)

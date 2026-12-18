@@ -49,6 +49,8 @@ def update(dt: float, game: Game, movement: tuple[float, float]) -> None:
     game.update(dt, movement)
     for lane in game.lanes:
         for vehicle in lane.obstacles:
+            if not isinstance(vehicle, Vehicle):
+                continue
             if vehicle.direction > 0 and vehicle.x > config.SCREEN_WIDTH:
                 vehicle.x = -vehicle.width
             elif vehicle.direction < 0 and vehicle.x + vehicle.width < 0:
