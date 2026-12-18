@@ -1,60 +1,57 @@
-import pytest
-from game import Player, Car, Log, WaterTile, Coin, GRID_SIZE  # Adjust imports to match your project
+import config
 
-@pytest.fixture
-def player():
-    """Creates a fresh player instance at a standard grid coordinate."""
-    return Player(x=GRID_SIZE * 5, y=GRID_SIZE * 5)
+from core.entities import Lane, Player, Vehicle
+from core.logic import Game, check_collision
 
-def test_car_collision_triggers_game_over(player):
-    """Player should die when overlapping with a moving car."""
-    car = Car(x=player.x, y=player.y, speed=3)
-    
-    assert player.check_collision(car) is True
-    player.handle_car_collision(car)
-    assert player.is_alive is False
 
-def test_near_miss_with_car(player):
-    """Player should survive when a car is in an adjacent lane or space."""
-    car_next_lane = Car(x=player.x, y=player.y - GRID_SIZE, speed=3)
-    car_beside = Car(x=player.x + GRID_SIZE, y=player.y, speed=3)
+def create_collision_game():
+    """Create a player and a stationary vehicle overlapping the player."""
+    player = Player(x=100, y=100)
+    vehicle = Vehicle(x=100, y=100, speed=0)
+    lane = Lane(y=100, obstacles=[vehicle])
+    return Game(player=player, lanes=[lane]), vehicle
 
-    assert player.check_collision(car_next_lane) is False
-    assert player.check_collision(car_beside) is False
-    assert player.is_alive is True
 
-# def test_water_hazard_without_log(player):
-#     """Player should drown if landing on a water tile without a log underneath."""
-#     water_tiles = [WaterTile(x=player.x, y=player.y)]
-#     logs = []
+def reset_after_hit(game):
+    """Move the player clear of the vehicle so the next hit can be registered."""
+    game.player.x = 0
+    game.player.y = 0
+    game.update(0)
 
-    # player.check_environment(water_tiles=water_tiles, logs=logs)
-    # assert player.is_alive is False
 
-# def test_water_safe_when_on_log(player):
-#     """Player should stay alive if standing on a log over a water tile."""
-#     water_tiles = [WaterTile(x=player.x, y=player.y)]
-#     logs = [Log(x=player.x, y=player.y, width=GRID_SIZE * 2, speed=2)]
+def test_player_starts_with_three_health():
+    game, _ = create_collision_game()
 
-    # player.check_environment(water_tiles=water_tiles, logs=logs)
-    # assert player.is_alive is True
-    # assert player.on_log is True
+    assert game.player.health == 3
 
-# def test_swept_off_screen_on_log(player):
-#     """Player should lose if carried past the screen edge by a moving log."""
-#     # Place player at the far right edge while riding a log moving right
-#     player.x = GRID_SIZE * 10
-#     screen_width = GRID_SIZE * 10
-    
-#     player.check_screen_bounds(screen_width=screen_width)
-#     assert player.is_alive is False
 
-def test_coin_pickup(player):
-    """Player should collect a coin on contact, increasing score and removing the coin."""
-    coin = Coin(x=player.x, y=player.y, value=1)
-    coins = [coin]
-    initial_score = player.score
+def test_player_loses_health_on_each_of_three_hits():
+    game, _ = create_collision_game()
 
-    player.collect_coins(coins)
-    assert player.score == initial_score + 1
-    assert coin not in coins
+    game.update(0)
+    assert game.player.health == 2
+    assert game.game_over is False
+
+    reset_after_hit(game)
+    game.player.x = 100
+    game.player.y = 100
+    game.update(0)
+    assert game.player.health == 1
+    assert game.game_over is False
+
+    reset_after_hit(game)
+    game.player.x = 100
+    game.player.y = 100
+    game.update(0)
+    assert game.player.health == 0
+    assert game.game_over is True
+    assert game.game_over_reason == "collision"
+
+
+def test_near_miss_does_not_trigger_collision():
+    player = Player(x=100, y=100)
+    vehicle = Vehicle(x=100 + config.GRID_SIZE, y=100, speed=0)
+    lane = Lane(y=100, obstacles=[vehicle])
+
+    assert check_collision(player, [lane]) is False
+
