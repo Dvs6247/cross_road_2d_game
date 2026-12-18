@@ -17,6 +17,7 @@ class Player:
     speed: float = config.PLAYER_SPEED
     color: tuple = config.COLOR_PLAYER
     score: int = 0
+    health: int = 3
 
 
 @dataclass
