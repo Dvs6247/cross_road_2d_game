@@ -47,3 +47,8 @@ MAX_VEHICLES_PER_LANE = 3
 # Score and collision margins.
 SCORE_PER_ROW = 1
 COLLISION_MARGIN = 2
+
+# Coin dimensions and score value.
+COIN_SIZE = 20
+COIN_VALUE = 5
+COLOR_COIN = (255, 215, 0)

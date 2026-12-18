@@ -43,6 +43,16 @@ class Vehicle(Obstacle):
 
 
 @dataclass
+class Coin(Obstacle):
+    """A collectible coin positioned in pixel coordinates."""
+
+    width: int = config.COIN_SIZE
+    height: int = config.COIN_SIZE
+    color: tuple = config.COLOR_COIN
+    value: int = config.COIN_VALUE
+
+
+@dataclass
 class Lane:
     """A horizontal strip of the world containing obstacles."""
 
