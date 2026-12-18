@@ -1,7 +1,7 @@
 import config
 
-from core.entities import Lane, Player, Vehicle
-from core.logic import Game, check_collision
+from core.entities import Coin, Lane, Player, Vehicle
+from core.logic import Game, check_collision, collect_coins
 
 
 def create_collision_game():
@@ -54,4 +54,26 @@ def test_near_miss_does_not_trigger_collision():
     lane = Lane(y=100, obstacles=[vehicle])
 
     assert check_collision(player, [lane]) is False
+
+
+def test_collect_coin_removes_it_and_adds_points():
+    player = Player(x=100, y=100)
+    coin = Coin(x=100, y=100, value=5)
+    lane = Lane(y=100, obstacles=[coin])
+
+    assert collect_coins(player, [lane]) == 5
+    assert lane.obstacles == []
+
+
+def test_game_collects_coin_only_once():
+    player = Player(x=100, y=100)
+    coin = Coin(x=100, y=100, value=5)
+    lane = Lane(y=100, obstacles=[coin])
+    game = Game(player=player, lanes=[lane])
+
+    game.update(0)
+    assert game.player.score == 5
+
+    game.update(0)
+    assert game.player.score == 5
 

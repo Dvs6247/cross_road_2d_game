@@ -32,6 +32,28 @@ def move_player(player: Player, dx: float, dy: float, dt: float) -> None:
     )
 
 
+def collect_coins(player: Player, lanes: Iterable[Lane]) -> int:
+    """Remove coins overlapping the player and return their total point value."""
+    points = 0
+
+    for lane in lanes:
+        remaining_obstacles = []
+        for obstacle in lane.obstacles:
+            if isinstance(obstacle, Coin) and (
+                player.x < obstacle.x + obstacle.width
+                and player.x + player.width > obstacle.x
+                and player.y < obstacle.y + obstacle.height
+                and player.y + player.height > obstacle.y
+            ):
+                points += obstacle.value
+            else:
+                remaining_obstacles.append(obstacle)
+
+        lane.obstacles[:] = remaining_obstacles
+
+    return points
+
+
 def check_collision(player: Player, lanes: Iterable[Lane]) -> bool:
     """Return whether the player overlaps any obstacle, with configured padding."""
     margin = max(0, config.COLLISION_MARGIN)
@@ -95,6 +117,7 @@ class Game:
             self.player.score,
             max(0, self._starting_row - self._furthest_row) * config.SCORE_PER_ROW,
         )
+        self.player.score += collect_coins(self.player, self.lanes)
 
         if check_collision(self.player, self.lanes):
             if not self._collision_active:
