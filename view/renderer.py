@@ -56,6 +56,9 @@ def draw_hud(
     score = font.render(f"Score: {game.player.score}", True, config.COLOR_TEXT)
     screen.blit(score, (12, 10))
 
+    health = font.render(f"Health: {game.player.health}", True, config.COLOR_TEXT)
+    screen.blit(health, (12, 58))
+
     if game.game_over:
         message = font.render("Game over - press R to restart", True, config.COLOR_TEXT)
         message_rect = message.get_rect(
